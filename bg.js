@@ -1,21 +1,30 @@
-const bgCanvas = document.getElementById('bgCanvas');
-const bgCtx = bgCanvas.getContext('2d');
-bgCanvas.width = window.innerWidth;
-bgCanvas.height = window.innerHeight;
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
 
 const stars = [];
 for(let i=0;i<150;i++){
-    stars.push({x:Math.random()*bgCanvas.width, y:Math.random()*bgCanvas.height, size:Math.random()*2, speed:Math.random()*1.5});
+    stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, size: Math.random()*2+1});
 }
 
-function animateBG(){
-    bgCtx.clearRect(0,0,bgCanvas.width,bgCanvas.height);
+function animate(){
+    ctx.fillStyle = 'black';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
     stars.forEach(s=>{
-        s.y += s.speed;
-        if(s.y > bgCanvas.height) s.y = 0;
-        bgCtx.fillStyle = '#0ff';
-        bgCtx.fillRect(s.x, s.y, s.size, s.size);
+        ctx.fillStyle = 'white';
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+        s.x -= 0.5;
+        if(s.x < 0) s.x = canvas.width;
     });
-    requestAnimationFrame(animateBG);
+
+    requestAnimationFrame(animate);
 }
-animateBG();
+
+animate();
+
+window.addEventListener('resize', ()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
